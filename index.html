@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Cheat Sheet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📋 Markdown Cheat Sheet</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="playground">
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span class="panel-title">✏️ Editor</span>
+                    <button id="clear-btn" class="btn-small">Clear</button>
+                </div>
+                <textarea id="editor" placeholder="Type your markdown here..." spellcheck="false"></textarea>
+            </div>
+            <div class="preview-panel">
+                <div class="panel-header">
+                    <span class="panel-title">👁️ Preview</span>
+                </div>
+                <div id="preview" class="preview-content"></div>
+            </div>
+        </section>
+
+        <section class="cheatsheet">
+            <h2>📚 Markdown Syntax Reference</h2>
+            <div class="examples-grid" id="examples-grid">
+                <!-- Examples will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made with ❤️ | Pure HTML, CSS & JavaScript</p>
+    </footer>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

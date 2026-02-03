@@ -1,0 +1,279 @@
+/* CSS Variables for theming */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --accent-color: #4f46e5;
+    --accent-hover: #4338ca;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --code-bg: #f4f4f4;
+    --code-text: #e83e8c;
+    --success-color: #28a745;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --accent-color: #7c3aed;
+    --accent-hover: #8b5cf6;
+    --border-color: #2d2d44;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+    --code-bg: #2d2d44;
+    --code-text: #ff79c6;
+    --success-color: #4ade80;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: white;
+    padding: 1rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 { font-size: 1.5rem; font-weight: 600; }
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.1); }
+
+/* Main Container */
+.container { max-width: 1400px; margin: 0 auto; padding: 2rem; flex: 1; width: 100%; }
+
+/* Playground Section */
+.playground {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.editor-panel, .preview-panel {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+}
+
+.panel-header {
+    background: var(--bg-tertiary);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-title { font-weight: 600; font-size: 0.9rem; }
+
+.btn-small {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.btn-small:hover { background: var(--accent-hover); }
+
+#editor {
+    flex: 1;
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+}
+
+.preview-content { flex: 1; padding: 1rem; overflow-y: auto; background: var(--bg-secondary); }
+
+/* Preview Styles */
+.preview-content h1, .preview-content h2, .preview-content h3, .preview-content h4, .preview-content h5, .preview-content h6 {
+    margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);
+}
+.preview-content h1 { font-size: 1.8rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.3rem; }
+.preview-content h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem; }
+.preview-content h3 { font-size: 1.25rem; }
+.preview-content h4 { font-size: 1.1rem; }
+.preview-content p { margin-bottom: 1rem; }
+.preview-content a { color: var(--accent-color); text-decoration: none; }
+.preview-content a:hover { text-decoration: underline; }
+.preview-content code {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.85em;
+}
+.preview-content pre {
+    background: var(--code-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+.preview-content pre code { background: none; padding: 0; color: var(--text-primary); }
+.preview-content ul, .preview-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+.preview-content li { margin-bottom: 0.3rem; }
+.preview-content blockquote {
+    border-left: 4px solid var(--accent-color);
+    padding-left: 1rem;
+    margin-left: 0;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+.preview-content table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.preview-content th, .preview-content td { border: 1px solid var(--border-color); padding: 0.5rem; text-align: left; }
+.preview-content th { background: var(--bg-tertiary); font-weight: 600; }
+.preview-content img { max-width: 100%; height: auto; border-radius: 8px; }
+.preview-content hr { border: none; border-top: 2px solid var(--border-color); margin: 1.5rem 0; }
+
+/* Cheatsheet Section */
+.cheatsheet h2 { text-align: center; margin-bottom: 2rem; font-size: 1.8rem; color: var(--text-primary); }
+.examples-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+
+.example-card {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.example-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.example-header {
+    background: var(--bg-tertiary);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.example-content { padding: 1rem; }
+.example-description { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+.code-block { position: relative; background: var(--code-bg); border-radius: 8px; overflow: hidden; }
+.code-block pre {
+    padding: 1rem;
+    margin: 0;
+    overflow-x: auto;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+}
+.copy-btn:hover { background: var(--accent-hover); }
+.copy-btn.copied { background: var(--success-color); }
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--success-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+.footer {
+    background: var(--bg-tertiary);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content { padding: 0 1rem; }
+    .container { padding: 1rem; }
+    .playground { grid-template-columns: 1fr; }
+    .editor-panel, .preview-panel { height: 300px; }
+    .examples-grid { grid-template-columns: 1fr; }
+    .cheatsheet h2 { font-size: 1.5rem; }
+}
